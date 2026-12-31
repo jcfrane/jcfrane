@@ -1,0 +1,19 @@
+# Development and test: compose.yaml sets PGHOST, PGUSER and PGPASSWORD, which the
+# Postgres client reads itself. DATABASE_URL would work too, but with it Rails
+# stops creating the test database alongside the development one.
+# Production: Laravel Cloud sets DATABASE_URL.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: jcfrane_development
+
+test:
+  <<: *default
+  database: jcfrane_test
+
+production:
+  <<: *default
