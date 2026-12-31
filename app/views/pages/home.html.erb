@@ -1,2 +1,43 @@
-<h1>JC Frane</h1>
-<p>The new site is being built.</p>
+<% content_for :title, @page.search_title.presence %>
+<% content_for :description, @page.summary %>
+
+<div class="columns">
+  <div class="column-main">
+    <div class="intro">
+      <h1><%= @page.heading %></h1>
+      <%= markdown @page.introduction %>
+    </div>
+
+    <% if @posts.any? %>
+      <hr>
+      <section class="stack">
+        <h2>Latest from the blog</h2>
+        <%= render partial: "posts/summary", collection: @posts, as: :post %>
+        <%= link_to "Read all posts", blog_path, class: "more" %>
+      </section>
+    <% end %>
+  </div>
+
+  <div class="column-side">
+    <% if @projects.any? %>
+      <section class="box">
+        <h2>Projects</h2>
+        <ul>
+          <% @projects.each do |project| %>
+            <li><%= link_to_if project.url.present?, project.name, project.url %><br><%= project.summary %></li>
+          <% end %>
+          <li><%= link_to "See all projects", projects_path %></li>
+        </ul>
+      </section>
+    <% end %>
+
+    <section class="box">
+      <h2>Elsewhere</h2>
+      <ul>
+        <% if site.github_url.present? %><li><%= link_to "GitHub", site.github_url %><br>Code, issues and pull requests.</li><% end %>
+        <li><%= link_to "RSS feed", feed_path %><br>New posts in your feed reader.</li>
+        <% if site.email.present? %><li><%= mail_to site.email %><br>Say hello.</li><% end %>
+      </ul>
+    </section>
+  </div>
+</div>

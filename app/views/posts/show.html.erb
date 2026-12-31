@@ -1,0 +1,28 @@
+<% content_for :title, @post.title %>
+<% content_for :description, @post.summary_or_excerpt %>
+
+<article class="post prose">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <%= link_to "Home", root_path %> &gt; <%= link_to "Blog", blog_path %> &gt; <span aria-current="page"><%= @post.title %></span>
+  </nav>
+  <h1><%= @post.title %></h1>
+  <p class="date">
+    Posted <time datetime="<%= @post.published_at.iso8601 %>"><%= long_date(@post.published_at) %></time> by <%= link_to "JC Frane", about_path %>
+    <% if @post.tags.any? %>in <%= safe_join(@post.tags.map { |tag| link_to(tag, blog_path(topic: tag)) }, ", ") %><% end %>
+  </p>
+  <hr>
+
+  <%= markdown @post.body %>
+
+  <hr>
+  <div class="share">
+    <%= link_to "Share on Facebook", "https://www.facebook.com/sharer/sharer.php?#{{ u: post_url(@post) }.to_query}", class: "button" %>
+    <%= link_to "Share on X", "https://x.com/intent/post?#{{ url: post_url(@post), text: @post.title }.to_query}", class: "button" %>
+    <button type="button" class="button" hidden data-controller="copy" data-action="copy#copy" data-copy-text-value="<%= post_url(@post) %>">
+      <span data-copy-target="label" aria-live="polite">Copy link</span>
+    </button>
+  </div>
+  <% if (previous = @post.previous) %>
+    <p>Previous post: <%= link_to previous.title, post_path(previous) %></p>
+  <% end %>
+</article>

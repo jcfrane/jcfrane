@@ -1,0 +1,5 @@
+<article class="summary">
+  <h3><%= link_to post.title, post_path(post) %></h3>
+  <p class="date">Posted <%= long_date(post.published_at) %><% if local_assigns[:show_tags] && post.tags.any? %> in <%= post.tags.join(", ") %><% end %></p>
+  <p><%= post.summary_or_excerpt %></p>
+</article>

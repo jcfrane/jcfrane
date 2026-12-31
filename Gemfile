@@ -9,6 +9,9 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "bootsnap", require: false
 
+# Posts and pages are written in Markdown.
+gem "commonmarker"
+
 # Uploaded images: resizing, and storage in Laravel Cloud's bucket.
 gem "image_processing", "~> 2.3"
 gem "ruby-vips", require: false

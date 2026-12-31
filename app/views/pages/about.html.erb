@@ -1,0 +1,42 @@
+<% content_for :title, @page.search_title.presence || @page.heading %>
+<% content_for :description, @page.summary %>
+
+<div class="columns">
+  <div class="column-main prose">
+    <h1><%= @page.heading %></h1>
+    <%= markdown @page.introduction %>
+
+    <% if @page.tools.any? %>
+      <h2>What I use</h2>
+      <dl class="tools">
+        <% @page.tools.each do |where, tools| %>
+          <div><dt><%= where %></dt><dd><%= tools %></dd></div>
+        <% end %>
+      </dl>
+    <% end %>
+
+    <% if @page.away_from_keyboard.present? %>
+      <h2>Away from the keyboard</h2>
+      <%= markdown @page.away_from_keyboard %>
+    <% end %>
+
+    <hr>
+    <h2>About this site</h2>
+    <p>The striped letters and the little computer are pixel drawings. Links are blue until you’ve visited them, and then they’re purple. Everything works on a phone.</p>
+  </div>
+
+  <div class="column-photo">
+    <% if @page.photo.attached? %>
+      <%= image_tag @page.photo.variant(resize_to_limit: [ 640, 800 ]), alt: @page.photo_description, class: "photo" %>
+    <% end %>
+
+    <section class="box">
+      <h2>Find me</h2>
+      <ul>
+        <% if site.github_url.present? %><li><%= link_to site.github_url.delete_prefix("https://"), site.github_url %></li><% end %>
+        <% if site.email.present? %><li><%= mail_to site.email %></li><% end %>
+        <li><%= link_to "RSS feed", feed_path %></li>
+      </ul>
+    </section>
+  </div>
+</div>
