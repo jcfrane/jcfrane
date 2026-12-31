@@ -12,6 +12,8 @@ docker compose up
 
 Then open <http://localhost:3000>. The first run takes a few minutes, because it installs Ruby, the gems and the database. It also adds sample posts and projects, which are never added to the live site.
 
+The CMS is at <http://localhost:3000/admin>. The sample user for your own machine is `me@example.com`, with the password `password`.
+
 | To do this | Run |
 | --- | --- |
 | Run the tests | `docker compose exec web bin/rails test` |
@@ -27,5 +29,6 @@ Then open <http://localhost:3000>. The first run takes a few minutes, because it
 1. Create an application from this repository. Cloud detects Rails and fills in the build and start commands.
 2. Add a Postgres 18 database in the same region. Cloud sets `DATABASE_URL`, and runs `bin/rails db:prepare` on each deploy.
 3. Attach a private storage bucket as the default bucket. Without one, uploads are lost on the next deploy.
+4. After the first deploy, run `bin/rails cms:user EMAIL=you@example.com` as a command in Cloud. It prints the password for signing in at `/admin`. Run it again whenever you need a new password.
 
 Cloud creates `SECRET_KEY_BASE` itself. The app has no encrypted credentials file, so `RAILS_MASTER_KEY` isn't needed.

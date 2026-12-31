@@ -2,6 +2,8 @@
 # The posts are made up. Never load them on the live site.
 return unless Rails.env.development?
 
+User.find_or_create_by!(email: "me@example.com") { |user| user.password = "password" }
+
 github = "https://github.com/jcfrane"
 
 [
@@ -47,7 +49,7 @@ github = "https://github.com/jcfrane"
     "Sample post. The real text goes here." ]
 ].each do |title, date, tags, summary, body|
   Post.find_or_create_by!(title: title) do |post|
-    post.assign_attributes(tags: tags, summary: summary, body: body, published_at: Time.zone.parse(date))
+    post.assign_attributes(tags: tags, summary: summary, body: body, published: true, published_at: Time.zone.parse(date))
   end
 end
 

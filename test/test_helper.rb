@@ -13,3 +13,11 @@ module ActiveSupport
     # Add more helper methods to be used by all tests here...
   end
 end
+
+module SignInHelper
+  def sign_in
+    User.create!(email: "me@example.com", password: "password")
+    post admin_sign_in_path, params: { email: "me@example.com", password: "password" }
+  end
+end
+ActionDispatch::IntegrationTest.include SignInHelper

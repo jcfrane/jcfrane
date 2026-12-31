@@ -1,0 +1,60 @@
+<%= form_with model: post, url: url, class: "stack", data: {
+      controller: "unsaved search-preview editor", search_preview_site_value: site.site_name,
+      action: "input->unsaved#change input->search-preview#update submit->unsaved#save"
+    } do |form| %>
+  <div class="heading">
+    <h1><%= post.persisted? ? "Edit post" : "New post" %></h1>
+    <div class="actions">
+      <% if post.published? %>
+        <% if post.status == :published %><%= link_to "View post", post_path(post), class: "button", target: "_blank", rel: "noopener" %><% end %>
+        <%= form.button "Save", class: "button button-main" %>
+        <%= form.button "Unpublish", name: "post[published]", value: "false", class: "button" %>
+      <% else %>
+        <%= form.button "Save draft", class: "button" %>
+        <%= form.button "Publish", name: "post[published]", value: "true", class: "button button-main" %>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="columns">
+    <div class="column-main">
+      <section class="card fields">
+        <%= admin_field form, :title, "Title", required: true, data: { search_preview_target: "title" } %>
+        <%= admin_field form, :slug, "Web address", data: { search_preview_target: "slugField" },
+              hint: post.published? ? "Changing this breaks links people already shared." : "The part after www.jcfrane.com/blog/. Leave it empty to make one from the title." %>
+        <%= admin_field form, :summary, "Summary", as: :text_area, rows: 3, data: { search_preview_target: "summary" },
+              hint: "Shown in the blog list, on Google and when someone shares the post. Leave it empty to use the first lines." %>
+
+        <div class="field">
+          <div class="editor-bar">
+            <%= form.label :body, "Post, in Markdown" %>
+            <div class="switch" role="group" aria-label="Editor view">
+              <button type="button" aria-pressed="true" data-editor-target="writeButton" data-action="editor#write">Write</button>
+              <button type="submit" aria-pressed="false" data-editor-target="previewButton" data-action="editor#preview" formaction="<%= admin_preview_path %>" formtarget="post-preview" formnovalidate>Preview</button>
+            </div>
+          </div>
+          <%= form.text_area :body, rows: 20, class: "markdown", data: { editor_target: "body" } %>
+          <iframe name="post-preview" title="Preview of the post" hidden data-editor-target="frame"></iframe>
+          <div class="editor-bar" data-editor-target="tools">
+            <label class="button">Add a picture<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden-input" data-action="editor#upload"></label>
+            <p class="hint" role="status" data-editor-target="message"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="column-side">
+      <section class="card fields">
+        <h2>Publishing</h2>
+        <div class="status"><span>Status</span><%= status_pill post %></div>
+        <%= admin_field form, :published_at, "Publish on", as: :datetime_local_field, include_seconds: false,
+              hint: "Manila time. Leave it empty to use the moment you publish. A later date keeps the post hidden until then." %>
+        <%= admin_field form, :tag_list, "Tags", hint: "Separate tags with commas." %>
+      </section>
+      <section class="card fields">
+        <h2>Search</h2>
+        <%= render "admin/shared/search_preview", path_label: " › blog › " %>
+      </section>
+    </div>
+  </div>
+<% end %>

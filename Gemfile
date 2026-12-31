@@ -9,6 +9,9 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "bootsnap", require: false
 
+# Passwords for signing in to the CMS.
+gem "bcrypt"
+
 # Posts and pages are written in Markdown.
 gem "commonmarker"
 

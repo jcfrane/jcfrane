@@ -1,11 +1,12 @@
 class Post < ApplicationRecord
-  scope :published, -> { where(published_at: ..Time.current) }
+  scope :published, -> { where(published: true, published_at: ..Time.current) }
   scope :newest_first, -> { order(published_at: :desc, id: :desc) }
   scope :tagged, ->(tag) { where("? = ANY (tags)", tag) }
 
   normalizes :tags, with: ->(tags) { tags.map(&:strip).compact_blank.uniq }
 
   before_validation :build_slug, if: -> { slug.blank? }
+  before_validation -> { self.published_at ||= Time.current }, if: :published?
 
   validates :title, presence: true
   validates :slug, uniqueness: true, format: {
@@ -24,6 +25,18 @@ class Post < ApplicationRecord
 
   def previous
     self.class.published.newest_first.where("(published_at, id) < (?, ?)", published_at, id).first
+  end
+
+  def status
+    return :draft unless published?
+    published_at.future? ? :scheduled : :published
+  end
+
+  # The CMS edits tags as one line: "Rails, CMS".
+  def tag_list = tags.join(", ")
+
+  def tag_list=(list)
+    self.tags = list.split(",")
   end
 
   private

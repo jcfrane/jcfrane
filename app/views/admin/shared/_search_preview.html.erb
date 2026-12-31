@@ -1,0 +1,10 @@
+<%# How the page looks in Google. The "search-preview" controller keeps it in step with the form. %>
+<div class="google" aria-label="Preview on Google">
+  <p class="google-address">www.jcfrane.com<%= path_label %><span data-search-preview-target="slug"></span></p>
+  <p class="google-title" data-search-preview-target="previewTitle"></p>
+  <p class="google-summary" data-search-preview-target="previewSummary"></p>
+</div>
+<ul class="checks" aria-live="polite">
+  <li data-search-preview-target="titleCheck"></li>
+  <li data-search-preview-target="summaryCheck"></li>
+</ul>

@@ -1,0 +1,10 @@
+<% content_for :title, "Sign in" %>
+
+<div class="sign-in card">
+  <h1>Sign in</h1>
+  <%= form_with url: admin_sign_in_path, class: "fields" do |form| %>
+    <div class="field"><%= form.label :email, "Email" %><%= form.email_field :email, required: true, autofocus: true, autocomplete: "username" %></div>
+    <div class="field"><%= form.label :password, "Password" %><%= form.password_field :password, required: true, autocomplete: "current-password" %></div>
+    <%= form.button "Sign in", class: "button button-main" %>
+  <% end %>
+</div>

@@ -2,10 +2,10 @@ require "test_helper"
 
 class PostsControllerTest < ActionDispatch::IntegrationTest
   setup do
-    @older = Post.create!(title: "Older", tags: %w[ Swift ], body: "First.", published_at: 1.year.ago)
-    @newer = Post.create!(title: "I’m newer", tags: %w[ Rails ], body: "Second.", published_at: 1.day.ago)
+    @older = Post.create!(title: "Older", tags: %w[ Swift ], body: "First.", published: true, published_at: 1.year.ago)
+    @newer = Post.create!(title: "I’m newer", tags: %w[ Rails ], body: "Second.", published: true, published_at: 1.day.ago)
     @draft = Post.create!(title: "Draft", tags: %w[ Secret ])
-    @scheduled = Post.create!(title: "Scheduled", published_at: 1.day.from_now)
+    @scheduled = Post.create!(title: "Scheduled", published: true, published_at: 1.day.from_now)
   end
 
   test "blog lists published posts only, newest first" do

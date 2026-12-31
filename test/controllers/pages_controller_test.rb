@@ -10,7 +10,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "home page shows the three newest posts and the chosen projects" do
-    4.times { |n| Post.create!(title: "Post #{n}", body: "Text", published_at: n.days.ago) }
+    4.times { |n| Post.create!(title: "Post #{n}", body: "Text", published: true, published_at: n.days.ago) }
     Project.create!(name: "On home", on_home_page: true)
     Project.create!(name: "Not on home")
 
@@ -33,7 +33,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "public pages can be cached at the edge" do
-    post = Post.create!(title: "Post", published_at: 1.day.ago)
+    post = Post.create!(title: "Post", published: true, published_at: 1.day.ago)
 
     with_caching do
       [ root_path, blog_path, post_path(post), projects_path, about_path, feed_path ].each do |path|
