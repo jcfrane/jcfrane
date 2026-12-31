@@ -1,3 +1,30 @@
-### Requirements
+# JC Frane's website
 
-Node v20.x.x
+My personal site: a blog, my projects, and a small CMS that only knows this site. Built with Ruby on Rails and Postgres, and hosted on Laravel Cloud.
+
+## Run it locally
+
+You need [Docker](https://docs.docker.com/get-started/get-docker/).
+
+```sh
+docker compose up
+```
+
+Then open <http://localhost:3000>. The first run takes a few minutes, because it installs Ruby, the gems and the database.
+
+| To do this | Run |
+| --- | --- |
+| Run the tests | `docker compose exec web bin/rails test` |
+| Run every check that GitHub runs | `docker compose exec web bin/ci` |
+| Open a Rails console | `docker compose exec web bin/rails console` |
+| Apply a change to the Gemfile | `docker compose exec web bundle install`, then `docker compose restart web` |
+| Stop everything | `docker compose down` |
+| Stop, and erase the database and gems | `docker compose down --volumes` |
+
+## Deploy to Laravel Cloud
+
+1. Create an application from this repository. Cloud detects Rails and fills in the build and start commands.
+2. Add a Postgres 18 database in the same region. Cloud sets `DATABASE_URL`, and runs `bin/rails db:prepare` on each deploy.
+3. Attach a private storage bucket as the default bucket. Without one, uploads are lost on the next deploy.
+
+Cloud creates `SECRET_KEY_BASE` itself. The app has no encrypted credentials file, so `RAILS_MASTER_KEY` isn't needed.

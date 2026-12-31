@@ -1,0 +1,20 @@
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# Laravel Cloud's storage bucket (Cloudflare R2). Cloud sets these variables
+# when a bucket is attached. The checksum settings keep the AWS SDK working with R2.
+cloud:
+  service: S3
+  access_key_id: <%= ENV["AWS_ACCESS_KEY_ID"] %>
+  secret_access_key: <%= ENV["AWS_SECRET_ACCESS_KEY"] %>
+  region: <%= ENV.fetch("AWS_REGION", "auto") %>
+  bucket: <%= ENV["AWS_BUCKET"] %>
+  endpoint: <%= ENV["AWS_ENDPOINT_URL"] %>
+  force_path_style: false
+  request_checksum_calculation: when_required
+  response_checksum_validation: when_required

@@ -1,5 +1,22 @@
-node_modules/
-.cache/
-public
-src/gatsby-types.d.ts
+/.bundle
+
+# Secrets
+/.env*
+/config/*.key
+
+# Logs, temporary files and local uploads
+/log/*
+/tmp/*
+/storage/*
+!/log/.keep
+!/tmp/.keep
+!/storage/.keep
+!/tmp/pids/
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Compiled assets
+/public/assets
+
 .idea/
+.DS_Store
