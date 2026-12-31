@@ -1,5 +1,6 @@
 <%= form_with model: post, url: url, class: "stack", data: {
       controller: "unsaved search-preview editor", search_preview_site_value: site.site_name,
+      search_preview_image_value: admin_share_image_path,
       action: "input->unsaved#change input->search-preview#update submit->unsaved#save"
     } do |form| %>
   <div class="heading">
@@ -52,8 +53,8 @@
         <%= admin_field form, :tag_list, "Tags", hint: "Separate tags with commas." %>
       </section>
       <section class="card fields">
-        <h2>Search</h2>
-        <%= render "admin/shared/search_preview", path_label: " › blog › " %>
+        <h2>Search and sharing</h2>
+        <%= render "admin/shared/search_preview", path_label: " › blog › ", image_note: "Share image is drawn from the title" %>
       </section>
     </div>
   </div>

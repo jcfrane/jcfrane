@@ -1,5 +1,6 @@
 <% content_for :title, @page.search_title.presence %>
 <% content_for :description, @page.summary %>
+<% content_for :head, structured_data(site_data) %>
 
 <div class="columns">
   <div class="column-main">
@@ -35,6 +36,7 @@
       <h2>Elsewhere</h2>
       <ul>
         <% if site.github_url.present? %><li><%= link_to "GitHub", site.github_url %><br>Code, issues and pull requests.</li><% end %>
+        <% if x_url %><li><%= link_to "X", x_url %><br>Short notes and links.</li><% end %>
         <li><%= link_to "RSS feed", feed_path %><br>New posts in your feed reader.</li>
         <% if site.email.present? %><li><%= mail_to site.email %><br>Say hello.</li><% end %>
       </ul>
