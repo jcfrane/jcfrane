@@ -3,7 +3,8 @@ import { Controller } from "@hotwired/stimulus"
 // Asks before you leave a form with changes you haven't saved.
 export default class extends Controller {
   connect() {
-    this.changed = false
+    // A form that failed to save comes back with its changes, and still needs saving.
+    this.changed = this.element.querySelector("[aria-invalid=true]") !== null
     window.addEventListener("beforeunload", this.warn)
     document.addEventListener("turbo:before-visit", this.warn)
   }
@@ -17,8 +18,8 @@ export default class extends Controller {
     this.changed = true
   }
 
-  save(event) {
-    if (!event.submitter?.hasAttribute("formtarget")) this.changed = false
+  save() {
+    this.changed = false
   }
 
   warn = (event) => {

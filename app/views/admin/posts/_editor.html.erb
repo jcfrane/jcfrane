@@ -1,0 +1,43 @@
+<%# The text area is all that's needed to write. The "editor" controller puts the full editor in its place. %>
+<div class="field" data-action="keydown@window->editor#keydown">
+  <%= form.label :body, "Post, in Markdown", data: { action: "click->editor#focus" } %>
+
+  <div class="restore" hidden data-editor-target="restore">
+    <p>This browser has unsaved text from <span data-editor-target="restoreTime"></span>.</p>
+    <button type="button" class="button" data-action="editor#restore">Restore it</button>
+    <button type="button" class="button" data-action="editor#discard">Delete it</button>
+  </div>
+
+  <div class="editor" data-editor-target="shell">
+    <div class="editor-toolbar">
+      <div class="tools" role="group" aria-label="Formatting">
+        <% AdminHelper::EDITOR_TOOLS.each do |format, label| %>
+          <button type="button" title="<%= label %>" aria-label="<%= label %>" data-action="editor#format" data-editor-format-param="<%= format %>"><%= admin_icon(format) %></button>
+        <% end %>
+        <label class="tool" title="Add pictures"><%= admin_icon(:picture) %><input type="file" multiple accept="<%= HasPicture::TYPES.join(",") %>" class="hidden-input" aria-label="Add pictures" data-action="editor#choose"></label>
+        <button type="button" class="touch-only" title="Undo" aria-label="Undo" data-action="editor#undo"><%= admin_icon(:undo) %></button>
+        <button type="button" class="touch-only" title="Redo" aria-label="Redo" data-action="editor#redo"><%= admin_icon(:redo) %></button>
+      </div>
+      <div class="tools">
+        <div class="switch editor-modes" role="group" aria-label="Editor view">
+          <button type="button" aria-pressed="true" data-editor-target="modeButton" data-action="editor#mode" data-editor-mode-param="write">Write</button>
+          <button type="button" aria-pressed="false" data-editor-target="modeButton" data-action="editor#mode" data-editor-mode-param="preview">Preview</button>
+        </div>
+        <button type="button" title="Full screen, with a live preview" aria-label="Full screen" aria-pressed="false" data-editor-target="fullButton" data-action="editor#toggleFull"><%= admin_icon(:full) %></button>
+        <%= form.button form.object.published? ? "Save" : "Save draft", class: "button editor-save", title: "Save (⌘S or Ctrl+S)", data: { editor_target: "save" } %>
+      </div>
+    </div>
+
+    <div class="editor-panes">
+      <div class="editor-write" data-editor-target="mount">
+        <%= form.text_area :body, rows: 20, data: { editor_target: "body" } %>
+      </div>
+      <iframe title="Preview of the post" hidden data-editor-target="frame"></iframe>
+    </div>
+
+    <div class="editor-status">
+      <span data-editor-target="count"></span>
+      <span role="status" data-editor-target="message"></span>
+    </div>
+  </div>
+</div>

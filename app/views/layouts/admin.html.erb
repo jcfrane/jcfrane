@@ -4,6 +4,9 @@
     <title><%= content_for(:title) %>: JC Frane CMS</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
+    <meta name="turbo-cache-control" content="no-cache">
+    <%# Runs before anything is drawn, so a dark screen never flashes white. %>
+    <script>document.documentElement.dataset.theme = localStorage.getItem("cms-theme") || "auto"</script>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <link rel="icon" href="/icon.png" type="image/png">
@@ -25,6 +28,11 @@
         <div class="sidebar-end">
           <%= link_to root_path, target: "_blank", rel: "noopener" do %><%= admin_icon(:site) %>View site<% end %>
           <%= button_to admin_sign_out_path, method: :delete do %><%= admin_icon(:sign_out) %>Sign out<% end %>
+          <div class="switch themes" role="group" aria-label="Colors" data-controller="theme">
+            <% AdminHelper::THEMES.each do |theme, name| %>
+              <button type="button" data-theme-target="button" data-action="theme#choose" data-theme-name-param="<%= theme %>"><%= name %></button>
+            <% end %>
+          </div>
         </div>
       </div>
     <% end %>
