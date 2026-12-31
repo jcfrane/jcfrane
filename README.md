@@ -10,7 +10,7 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/).
 docker compose up
 ```
 
-Then open <http://localhost:3000>. The first run takes a few minutes, because it installs Ruby, the gems and the database.
+Then open <http://localhost:3200>. The first run takes a few minutes, because it installs Ruby, the gems and the database.
 
 | To do this | Run |
 | --- | --- |
