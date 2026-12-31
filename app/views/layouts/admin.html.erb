@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) %>: JC Frane CMS</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <%= stylesheet_link_tag "admin", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <% if @current_session %>
+      <div class="sidebar">
+        <p class="name">JC Frane</p>
+        <nav aria-label="CMS">
+          <%= admin_link "Posts", :posts, admin_posts_path %>
+          <%= admin_link "Projects", :projects, admin_projects_path %>
+          <%= admin_link "Pages", :pages, admin_pages_path %>
+          <%= admin_link "Site settings", :settings, admin_settings_path %>
+        </nav>
+        <div class="sidebar-end">
+          <%= link_to root_path, target: "_blank", rel: "noopener" do %><%= admin_icon(:site) %>View site<% end %>
+          <%= button_to admin_sign_out_path, method: :delete do %><%= admin_icon(:sign_out) %>Sign out<% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <main>
+      <% if notice %><p class="notice" role="status"><%= notice %></p><% end %>
+      <% if alert %><p class="notice notice-alert" role="alert"><%= alert %></p><% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

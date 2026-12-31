@@ -1,0 +1,6 @@
+<% content_for :title, "Edit project" %>
+<%= render "form", project: @project, url: admin_project_path(@project) %>
+<div class="danger">
+  <%= button_to "Delete project", admin_project_path(@project), method: :delete, class: "button button-danger",
+        form: { data: { turbo_confirm: "Delete “#{@project.name_in_database}”? This can’t be undone." } } %>
+</div>

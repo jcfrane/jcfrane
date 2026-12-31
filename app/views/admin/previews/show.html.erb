@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Preview</title>
+    <base target="_blank">
+    <%= stylesheet_link_tag "application" %>
+  </head>
+  <body class="preview">
+    <main>
+      <article class="post prose">
+        <h1><%= @post.title.presence || "Untitled" %></h1>
+        <hr>
+        <%= markdown @post.body %>
+      </article>
+    </main>
+  </body>
+</html>

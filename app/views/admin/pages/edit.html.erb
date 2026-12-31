@@ -1,0 +1,53 @@
+<% content_for :title, "#{AdminHelper::PAGE_NAMES[@page.key]} page" %>
+
+<%= form_with model: @page, url: admin_page_path(@page), method: :patch, class: "stack", data: {
+      controller: "unsaved search-preview", search_preview_site_value: site.site_name,
+      search_preview_fallback_value: site.summary, search_preview_home_value: @page.key == "home",
+      action: "input->unsaved#change input->search-preview#update submit->unsaved#save"
+    } do |form| %>
+  <div class="heading">
+    <h1>Pages</h1>
+    <%= form.button "Save", class: "button button-main" %>
+  </div>
+  <nav class="tabs" aria-label="Pages">
+    <% AdminHelper::PAGE_NAMES.each do |key, name| %>
+      <%= link_to name, edit_admin_page_path(key), aria: { current: ("page" if key == @page.key) } %>
+    <% end %>
+  </nav>
+
+  <div class="columns">
+    <div class="column-main">
+      <section class="card fields">
+        <%= admin_field form, :heading, "Heading", required: true, data: { search_preview_target: "heading" } %>
+        <%= admin_field form, :introduction, "Introduction", as: :text_area, rows: 5, hint: "You can use Markdown for links and bold text." %>
+        <% if @page.key == "about" %>
+          <%= admin_field form, :away_from_keyboard, "Away from the keyboard", as: :text_area, rows: 3 %>
+        <% end %>
+      </section>
+
+      <% if @page.key == "about" %>
+        <section class="card fields">
+          <h2>What I use</h2>
+          <%= admin_field form, :server_tools, "On the server" %>
+          <%= admin_field form, :browser_tools, "In the browser" %>
+          <%= admin_field form, :phone_tools, "On the phone" %>
+        </section>
+        <section class="card fields">
+          <h2>Photo</h2>
+          <%= image_tag @page.photo.variant(resize_to_limit: [ 640, 800 ]), alt: "Current photo", class: "thumbnail" if @page.photo.attached? && @page.photo.persisted? %>
+          <%= admin_field form, :photo, "Choose a photo", as: :file_field, accept: HasPicture::TYPES.join(",") %>
+          <%= admin_field form, :photo_description, "Describe the photo", hint: "Read aloud by screen readers." %>
+        </section>
+      <% end %>
+    </div>
+
+    <div class="column-side">
+      <section class="card fields">
+        <h2>Search</h2>
+        <%= admin_field form, :search_title, "Search title", data: { search_preview_target: "title" }, hint: "Leave it empty to use the #{@page.key == "home" ? "site name" : "heading"}." %>
+        <%= admin_field form, :summary, "Summary", as: :text_area, rows: 4, data: { search_preview_target: "summary" }, hint: "Leave it empty to use the site summary." %>
+        <%= render "admin/shared/search_preview", path_label: @page.key == "home" ? "" : " › #{@page.key}" %>
+      </section>
+    </div>
+  </div>
+<% end %>

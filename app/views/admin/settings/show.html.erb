@@ -1,0 +1,18 @@
+<% content_for :title, "Site settings" %>
+
+<%= form_with model: @setting, url: admin_settings_path, method: :patch, class: "stack narrow", data: { controller: "unsaved", action: "input->unsaved#change submit->unsaved#save" } do |form| %>
+  <div class="heading">
+    <h1>Site settings</h1>
+    <%= form.button "Save", class: "button button-main" %>
+  </div>
+  <section class="card fields">
+    <h2>General</h2>
+    <%= admin_field form, :site_name, "Site name", required: true %>
+    <%= admin_field form, :summary, "Site summary", as: :text_area, rows: 3, hint: "Used on Google for any page without its own summary." %>
+  </section>
+  <section class="card fields">
+    <h2>Links</h2>
+    <%= admin_field form, :github_url, "GitHub", as: :url_field %>
+    <%= admin_field form, :email, "Email", as: :email_field, hint: "Shown on the site for anyone to see. Leave it empty to hide it." %>
+  </section>
+<% end %>

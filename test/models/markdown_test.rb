@@ -12,4 +12,11 @@ class MarkdownTest < ActiveSupport::TestCase
   test "excerpt is plain text cut at a word" do
     assert_equal "Some bold words…", Markdown.new("# Title\n\nSome **bold** words in a row").excerpt(length: 18)
   end
+
+  test "feed readers get full addresses" do
+    html = Markdown.new("[Blog](/blog) ![Photo](/images/1)").to_html(base_url: "https://example.com/")
+
+    assert_includes html, 'href="https://example.com/blog"'
+    assert_includes html, 'src="https://example.com/images/1"'
+  end
 end

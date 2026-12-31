@@ -17,7 +17,7 @@ xml.feed xmlns: "http://www.w3.org/2005/Atom", "xml:lang": "en" do
       xml.updated [ post.published_at, post.updated_at ].max.iso8601
       post.tags.each { |tag| xml.category term: tag }
       xml.summary post.summary_or_excerpt
-      xml.content markdown(post.body), type: "html"
+      xml.content Markdown.new(post.body).to_html(base_url: root_url), type: "html"
     end
   end
 end

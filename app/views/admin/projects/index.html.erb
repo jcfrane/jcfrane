@@ -1,0 +1,35 @@
+<% content_for :title, "Projects" %>
+
+<div class="heading">
+  <h1>Projects</h1>
+  <%= link_to "New project", new_admin_project_path, class: "button button-main" %>
+</div>
+
+<% if @projects.empty? %>
+  <div class="card"><p>You haven’t added a project yet.</p></div>
+<% else %>
+  <div class="table">
+    <table>
+      <thead><tr><th scope="col">Project</th><th scope="col">Section</th><th scope="col">Link</th><th scope="col">On home page</th><th scope="col">Order</th></tr></thead>
+      <tbody>
+        <% @projects.each_with_index do |project, index| %>
+          <% first = index.zero? || @projects[index - 1].section != project.section %>
+          <% last = @projects[index + 1]&.section != project.section %>
+          <tr>
+            <th scope="row"><%= link_to project.name, edit_admin_project_path(project) %></th>
+            <td><%= AdminHelper::SECTION_NAMES[project.section] %></td>
+            <td class="wrap"><%= link_to project.url.sub(%r{\Ahttps?://}, ""), project.url, target: "_blank", rel: "noopener" if project.url.present? %></td>
+            <td><%= project.on_home_page? ? "Yes" : "No" %></td>
+            <td>
+              <div class="order">
+                <%= button_to "↑", move_admin_project_path(project, direction: "up"), method: :patch, disabled: first, aria: { label: "Move #{project.name} up" } %>
+                <%= button_to "↓", move_admin_project_path(project, direction: "down"), method: :patch, disabled: last, aria: { label: "Move #{project.name} down" } %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="hint">Projects appear on the site in this order, grouped by section.</p>
+<% end %>

@@ -15,7 +15,9 @@ class Page < ApplicationRecord
     }
   }.freeze
 
-  has_one_attached :photo
+  include HasPicture
+
+  has_picture :photo
 
   validates :key, inclusion: { in: DEFAULTS.keys }, uniqueness: true
   validates :heading, presence: true
@@ -23,6 +25,8 @@ class Page < ApplicationRecord
   def self.at(key)
     find_by(key: key) || new(key: key, **DEFAULTS.fetch(key))
   end
+
+  def to_param = key
 
   def tools
     { "On the server" => server_tools, "In the browser" => browser_tools, "On the phone" => phone_tools }.compact_blank

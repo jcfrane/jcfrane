@@ -1,0 +1,33 @@
+<%= form_with model: project, url: url, class: "stack", data: { controller: "unsaved", action: "input->unsaved#change submit->unsaved#save" } do |form| %>
+  <div class="heading">
+    <h1><%= project.persisted? ? "Edit project" : "New project" %></h1>
+    <%= form.button "Save", class: "button button-main" %>
+  </div>
+
+  <div class="columns">
+    <div class="column-main">
+      <section class="card fields">
+        <%= admin_field form, :name, "Name", required: true %>
+        <%= admin_field form, :summary, "What it does", as: :text_area, rows: 3 %>
+        <%= admin_field form, :url, "Link", as: :url_field, placeholder: "https://" %>
+        <%= admin_field form, :language, "Written in" %>
+        <%= admin_field form, :stars, "Stars on GitHub", as: :number_field, min: 0, hint: "Shown for open source projects. Leave it empty to show nothing." %>
+      </section>
+    </div>
+    <div class="column-side">
+      <section class="card fields">
+        <h2>Where it appears</h2>
+        <div class="field">
+          <%= form.label :section, "Section" %>
+          <%= form.select :section, AdminHelper::SECTION_NAMES.invert %>
+        </div>
+        <label class="check"><%= form.check_box :on_home_page %>Show on the home page</label>
+      </section>
+      <section class="card fields">
+        <h2>Picture</h2>
+        <%= image_tag project.picture.variant(resize_to_limit: [ 800, 800 ]), alt: "Current picture", class: "thumbnail" if project.picture.attached? && project.picture.persisted? %>
+        <%= admin_field form, :picture, "Choose a picture", as: :file_field, accept: HasPicture::TYPES.join(","), hint: "Shown for featured projects." %>
+      </section>
+    </div>
+  </div>
+<% end %>

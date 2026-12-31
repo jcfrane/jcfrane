@@ -1,0 +1,6 @@
+<% content_for :title, "Edit post" %>
+<%= render "form", post: @post, url: admin_post_path(@post) %>
+<div class="danger">
+  <%= button_to "Delete post", admin_post_path(@post), method: :delete, class: "button button-danger",
+        form: { data: { turbo_confirm: "Delete “#{@post.title_in_database}”? This can’t be undone." } } %>
+</div>
