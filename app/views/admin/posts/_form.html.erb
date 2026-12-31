@@ -1,7 +1,8 @@
 <%= form_with model: post, url: url, class: "stack", data: {
       controller: "unsaved search-preview editor", search_preview_site_value: site.site_name,
       search_preview_image_value: admin_share_image_path,
-      action: "input->unsaved#change input->search-preview#update submit->unsaved#save"
+      action: "input->unsaved#change input->search-preview#update submit->unsaved#save submit->editor#submit",
+      editor_preview_url_value: admin_preview_path, editor_upload_url_value: admin_images_path
     } do |form| %>
   <div class="heading">
     <h1><%= post.persisted? ? "Edit post" : "New post" %></h1>
@@ -26,21 +27,7 @@
         <%= admin_field form, :summary, "Summary", as: :text_area, rows: 3, data: { search_preview_target: "summary" },
               hint: "Shown in the blog list, on Google and when someone shares the post. Leave it empty to use the first lines." %>
 
-        <div class="field">
-          <div class="editor-bar">
-            <%= form.label :body, "Post, in Markdown" %>
-            <div class="switch" role="group" aria-label="Editor view">
-              <button type="button" aria-pressed="true" data-editor-target="writeButton" data-action="editor#write">Write</button>
-              <button type="submit" aria-pressed="false" data-editor-target="previewButton" data-action="editor#preview" formaction="<%= admin_preview_path %>" formtarget="post-preview" formnovalidate>Preview</button>
-            </div>
-          </div>
-          <%= form.text_area :body, rows: 20, class: "markdown", data: { editor_target: "body" } %>
-          <iframe name="post-preview" title="Preview of the post" hidden data-editor-target="frame"></iframe>
-          <div class="editor-bar" data-editor-target="tools">
-            <label class="button">Add a picture<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden-input" data-action="editor#upload"></label>
-            <p class="hint" role="status" data-editor-target="message"></p>
-          </div>
-        </div>
+        <%= render "editor", form: form %>
       </section>
     </div>
 

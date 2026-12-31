@@ -52,14 +52,14 @@ class Admin::PostsControllerTest < ActionDispatch::IntegrationTest
     assert_equal 0, Post.count
   end
 
-  test "the editor's form is allowed to ask for a preview" do
+  test "only the CMS itself can ask for a preview" do
     ActionController::Base.allow_forgery_protection = true
     get edit_admin_post_path(Post.create!(title: "Post"))
-    token = css_select("main form input[name=authenticity_token]").first["value"]
+    token = css_select("meta[name=csrf-token]").first["content"]
 
-    patch admin_preview_path, params: { authenticity_token: token, post: { title: "Post" } }
+    post admin_preview_path, params: { post: { title: "Post" } }, headers: { "X-CSRF-Token": token }
     assert_response :success
-    patch admin_preview_path, params: { authenticity_token: "wrong", post: { title: "Post" } }
+    post admin_preview_path, params: { post: { title: "Post" } }, headers: { "X-CSRF-Token": "wrong" }
     assert_response :unprocessable_entity
   ensure
     ActionController::Base.allow_forgery_protection = false

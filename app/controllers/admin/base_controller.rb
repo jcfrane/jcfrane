@@ -1,10 +1,6 @@
 class Admin::BaseController < ApplicationController
   layout "admin"
 
-  # The post editor sends one form to two addresses, to save and to preview, so its
-  # token has to work for both. Tokens still belong to one person's session.
-  self.per_form_csrf_tokens = false
-
   before_action :require_sign_in
   before_action :keep_private
 

@@ -20,3 +20,6 @@
 
 .idea/
 .DS_Store
+
+# Only needed to rebuild the text editor
+/lib/codemirror/node_modules

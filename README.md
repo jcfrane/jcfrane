@@ -26,6 +26,8 @@ The CMS is at <http://localhost:3200/admin>. The sample user for your own machin
 
 The frames of the share images are in `lib/share_image`. The app writes each title on them in Tinos Bold, which is included there with its license.
 
+The editor for posts is built on [CodeMirror](https://codemirror.net), kept as one file in `vendor/javascript`. To update it, run `npm install && npm run build` in `lib/codemirror`.
+
 ## Deploy to Laravel Cloud
 
 1. Create an application from this repository. Cloud detects Rails and fills in the build and start commands.

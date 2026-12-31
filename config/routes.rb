@@ -21,7 +21,7 @@ Rails.application.routes.draw do
     delete "sign-out" => "sessions#destroy"
 
     resources :posts, except: :show, param: :slug
-    match "preview" => "previews#show", via: %i[ post patch ]
+    post "preview" => "previews#show"
     get "share-image.png" => "previews#share_image", as: :share_image
     resources :images, only: :create
     resources :projects, except: :show do
