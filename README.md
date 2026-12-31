@@ -10,9 +10,9 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/).
 docker compose up
 ```
 
-Then open <http://localhost:3000>. The first run takes a few minutes, because it installs Ruby, the gems and the database. It also adds sample posts and projects, which are never added to the live site.
+Then open <http://localhost:3200>. The first run takes a few minutes, because it installs Ruby, the gems and the database. It also adds sample posts and projects, which are never added to the live site.
 
-The CMS is at <http://localhost:3000/admin>. The sample user for your own machine is `me@example.com`, with the password `password`.
+The CMS is at <http://localhost:3200/admin>. The sample user for your own machine is `me@example.com`, with the password `password`.
 
 | To do this | Run |
 | --- | --- |

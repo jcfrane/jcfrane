@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: docker compose up --build --detach --wait --wait-timeout 300
-      - run: curl --fail --silent --show-error http://localhost:3000/ | grep "JC Frane"
+      - run: curl --fail --silent --show-error http://localhost:3200/ | grep "JC Frane"
       - run: docker compose exec -T web bin/rails test
       - if: failure()
         run: docker compose logs
