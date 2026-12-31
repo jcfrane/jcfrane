@@ -1,0 +1,26 @@
+<% content_for :title, [ @page.search_title.presence || @page.heading, @topic ].compact.join(", ") %>
+<% content_for :description, @page.summary %>
+
+<div class="stack-wide">
+  <h1><%= @page.heading %></h1>
+  <%= markdown @page.introduction %>
+
+  <% if @topics.any? %>
+    <nav class="topics" aria-label="Posts by topic">
+      <%= link_to "All posts", blog_path, class: "button", aria: { current: ("page" unless @topic) } %>
+      <% @topics.each do |topic| %>
+        <%= link_to topic, blog_path(topic: topic), class: "button", aria: { current: ("page" if topic == @topic) } %>
+      <% end %>
+    </nav>
+  <% end %>
+  <hr>
+
+  <% if @posts_by_year.empty? %><p>There are no posts here yet.</p><% end %>
+
+  <% @posts_by_year.each do |year, posts| %>
+    <section class="stack-wide">
+      <h2><%= year %></h2>
+      <%= render partial: "posts/summary", collection: posts, as: :post, locals: { show_tags: true } %>
+    </section>
+  <% end %>
+</div>

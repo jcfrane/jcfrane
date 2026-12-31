@@ -1,19 +1,53 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title) || "JC Frane" %></title>
+    <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= tag.meta name: "description", content: page_description %>
     <%# No csrf_meta_tags here: they start a session, and a cookie stops Laravel Cloud caching the page. %>
     <%= csp_meta_tag %>
     <%= yield :head %>
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <%= auto_discovery_link_tag :atom, feed_url, title: site.site_name %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <a class="skip" href="#content">Skip to the content</a>
+    <div class="window">
+      <header class="banner">
+        <a class="logo" href="<%= root_path %>" aria-label="JC Frane, home"><%= render "shared/pixels/logo" %></a>
+        <div class="computer"><%= render "shared/pixels/computer" %></div>
+      </header>
+
+      <nav class="menu" aria-label="Main">
+        <% ApplicationHelper::NAVIGATION.each do |label, icon, route| %>
+          <% path = public_send(route) %>
+          <%= link_to path, class: "button", aria: { current: ("page" if current_section?(path)) } do %>
+            <%= render "shared/pixels/#{icon}" %>
+            <span><%= label %></span>
+          <% end %>
+        <% end %>
+      </nav>
+
+      <main id="content">
+        <%= yield %>
+      </main>
+
+      <footer>
+        <p>
+          Copyright <%= Date.current.year %> JC Frane
+          <% if last_updated %><br>Last updated <%= long_date(last_updated) %><% end %>
+        </p>
+        <div class="badges">
+          <%= link_to "RSS feed", feed_path, class: "badge badge-feed" %>
+          <%= link_to "View source on GitHub", "https://github.com/jcfrane/jcfrane", class: "badge badge-source" %>
+          <span class="badge">Best viewed in any browser</span>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>

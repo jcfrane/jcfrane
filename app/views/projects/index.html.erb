@@ -1,0 +1,54 @@
+<% content_for :title, @page.search_title.presence || @page.heading %>
+<% content_for :description, @page.summary %>
+
+<div class="stack-wide">
+  <h1><%= @page.heading %></h1>
+  <%= markdown @page.introduction %>
+
+  <% if @projects.empty? %><p>There are no projects here yet.</p><% end %>
+
+  <% @projects.fetch("featured", []).each do |project| %>
+    <section class="featured">
+      <% if project.picture.attached? %>
+        <%= image_tag project.picture.variant(resize_to_limit: [ 800, 800 ]), alt: "Screenshot of #{project.name}" %>
+      <% end %>
+      <div>
+        <h2><%= project.name %></h2>
+        <p><%= project.summary %></p>
+        <% if project.url.present? %><%= link_to "Visit #{project.name}", project.url, class: "button" %><% end %>
+      </div>
+    </section>
+  <% end %>
+
+  <% if (projects = @projects["open_source"]) %>
+    <section class="stack">
+      <h2>Open source</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Open source projects">
+        <table class="projects">
+          <thead><tr><th scope="col">Project</th><th scope="col">What it does</th><th scope="col">Written in</th><th scope="col" class="number">Stars</th></tr></thead>
+          <tbody>
+            <% projects.each do |project| %>
+              <tr>
+                <th scope="row"><%= link_to_if project.url.present?, project.name, project.url %></th>
+                <td><%= project.summary %></td>
+                <td><%= project.language %></td>
+                <td class="number"><%= project.stars %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  <% end %>
+
+  <% if (projects = @projects["other"]) %>
+    <section class="stack">
+      <h2>Other work</h2>
+      <ul class="other">
+        <% projects.each do |project| %>
+          <li><strong><%= link_to_if project.url.present?, project.name, project.url %></strong>: <%= project.summary %></li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+</div>

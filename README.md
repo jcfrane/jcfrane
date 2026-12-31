@@ -10,12 +10,13 @@ You need [Docker](https://docs.docker.com/get-started/get-docker/).
 docker compose up
 ```
 
-Then open <http://localhost:3200>. The first run takes a few minutes, because it installs Ruby, the gems and the database.
+Then open <http://localhost:3200>. The first run takes a few minutes, because it installs Ruby, the gems and the database. It also adds sample posts and projects, which are never added to the live site.
 
 | To do this | Run |
 | --- | --- |
 | Run the tests | `docker compose exec web bin/rails test` |
 | Run every check that GitHub runs | `docker compose exec web bin/ci` |
+| Add the sample content again | `docker compose exec web bin/rails db:seed` |
 | Open a Rails console | `docker compose exec web bin/rails console` |
 | Apply a change to the Gemfile | `docker compose exec web bundle install`, then `docker compose restart web` |
 | Stop everything | `docker compose down` |
