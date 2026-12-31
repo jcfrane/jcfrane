@@ -4,6 +4,7 @@
     <title><%= page_title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= tag.meta name: "description", content: page_description %>
+    <%= render "shared/social_tags" %>
     <%# No csrf_meta_tags here: they start a session, and a cookie stops Laravel Cloud caching the page. %>
     <%= csp_meta_tag %>
     <%= yield :head %>

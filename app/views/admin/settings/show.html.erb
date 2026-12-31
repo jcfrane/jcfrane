@@ -1,18 +1,36 @@
 <% content_for :title, "Site settings" %>
 
-<%= form_with model: @setting, url: admin_settings_path, method: :patch, class: "stack narrow", data: { controller: "unsaved", action: "input->unsaved#change submit->unsaved#save" } do |form| %>
+<%= form_with model: @setting, url: admin_settings_path, method: :patch, class: "stack", data: { controller: "unsaved", action: "input->unsaved#change submit->unsaved#save" } do |form| %>
   <div class="heading">
     <h1>Site settings</h1>
     <%= form.button "Save", class: "button button-main" %>
   </div>
-  <section class="card fields">
-    <h2>General</h2>
-    <%= admin_field form, :site_name, "Site name", required: true %>
-    <%= admin_field form, :summary, "Site summary", as: :text_area, rows: 3, hint: "Used on Google for any page without its own summary." %>
-  </section>
-  <section class="card fields">
-    <h2>Links</h2>
-    <%= admin_field form, :github_url, "GitHub", as: :url_field %>
-    <%= admin_field form, :email, "Email", as: :email_field, hint: "Shown on the site for anyone to see. Leave it empty to hide it." %>
-  </section>
+  <div class="columns">
+    <div class="column-main">
+      <section class="card fields">
+        <h2>General</h2>
+        <%= admin_field form, :site_name, "Site name", required: true %>
+        <%= admin_field form, :summary, "Site summary", as: :text_area, rows: 3, hint: "Used on Google and social media for any page without its own summary." %>
+      </section>
+      <section class="card fields">
+        <h2>Links</h2>
+        <%= admin_field form, :github_url, "GitHub", as: :url_field %>
+        <%= admin_field form, :email, "Email", as: :email_field, hint: "Shown on the site for anyone to see. Leave it empty to hide it." %>
+        <%= admin_field form, :x_username, "X username", hint: "Credited when someone shares a page on X." %>
+      </section>
+    </div>
+    <div class="column-side">
+      <section class="card fields">
+        <h2>Default share image</h2>
+        <%= image_tag site_share_image_path(v: @setting.updated_at.to_i), alt: "Current share image", class: "wide-picture", width: 1200, height: 630 %>
+        <%= admin_field form, :share_image, "Replace it with your own", as: :file_field, accept: HasPicture::TYPES.join(","),
+              hint: "Used for the home page. The best size is 1200 by 630. Until you add one, it is drawn from the site summary." %>
+      </section>
+      <section class="card fields">
+        <h2>Search engines</h2>
+        <%= admin_field form, :google_verification, "Google verification code", hint: "From Google Search Console, using the HTML tag method." %>
+        <label class="check"><%= form.check_box :listed_in_search %>Let search engines list this site</label>
+      </section>
+    </div>
+  </div>
 <% end %>

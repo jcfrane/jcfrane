@@ -1,10 +1,32 @@
-<%# How the page looks in Google. The "search-preview" controller keeps it in step with the form. %>
-<div class="google" aria-label="Preview on Google">
-  <p class="google-address">www.jcfrane.com<%= path_label %><span data-search-preview-target="slug"></span></p>
-  <p class="google-title" data-search-preview-target="previewTitle"></p>
-  <p class="google-summary" data-search-preview-target="previewSummary"></p>
+<%# How the page looks on Google, Facebook and X. The "search-preview" controller keeps it in step with the form. %>
+<div class="switch" role="group" aria-label="Preview">
+  <% %w[ Google Facebook X ].each do |name| %>
+    <button type="button" aria-pressed="<%= name == "Google" %>" data-search-preview-target="tab" data-action="search-preview#show" data-name="<%= name %>"><%= name %></button>
+  <% end %>
 </div>
-<ul class="checks" aria-live="polite">
+
+<div class="google" data-search-preview-target="panel" data-name="Google">
+  <p class="google-address"><%= request.host %><%= path_label %><span data-search-preview-target="slug"></span></p>
+  <p class="google-title" data-search-preview-target="googleTitle"></p>
+  <p class="google-summary" data-search-preview-target="googleSummary"></p>
+</div>
+
+<div class="facebook" data-search-preview-target="panel" data-name="Facebook" hidden>
+  <img alt="Share image" width="1200" height="630" data-search-preview-target="image">
+  <div>
+    <p class="facebook-site"><%= request.host.upcase %></p>
+    <p class="facebook-title" data-search-preview-target="facebookTitle"></p>
+    <p class="facebook-summary" data-search-preview-target="facebookSummary"></p>
+  </div>
+</div>
+
+<div class="x" data-search-preview-target="panel" data-name="X" hidden>
+  <img alt="Share image" width="1200" height="630" data-search-preview-target="image">
+  <p>From <%= request.host.delete_prefix("www.") %></p>
+</div>
+
+<ul class="checks">
   <li data-search-preview-target="titleCheck"></li>
   <li data-search-preview-target="summaryCheck"></li>
+  <li class="check-ok"><%= image_note %></li>
 </ul>

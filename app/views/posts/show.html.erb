@@ -1,6 +1,14 @@
 <% content_for :title, @post.title %>
 <% content_for :description, @post.summary_or_excerpt %>
 
+<% content_for :share_type, "article" %>
+<% content_for :share_image, post_share_image_url(@post, v: share_image_version(@post.title)) %>
+<% content_for :head do %>
+  <%= tag.meta property: "article:published_time", content: @post.published_at.iso8601 %>
+  <% @post.tags.each do |topic| %><%= tag.meta property: "article:tag", content: topic %><% end %>
+  <%= structured_data post_data(@post) %>
+<% end %>
+
 <article class="post prose">
   <nav class="crumbs" aria-label="Breadcrumb">
     <%= link_to "Home", root_path %> &gt; <%= link_to "Blog", blog_path %> &gt; <span aria-current="page"><%= @post.title %></span>

@@ -3,6 +3,7 @@
 <%= form_with model: @page, url: admin_page_path(@page), method: :patch, class: "stack", data: {
       controller: "unsaved search-preview", search_preview_site_value: site.site_name,
       search_preview_fallback_value: site.summary, search_preview_home_value: @page.key == "home",
+      search_preview_image_value: @page.key == "home" ? site_share_image_path(v: site.updated_at.to_i) : admin_share_image_path,
       action: "input->unsaved#change input->search-preview#update submit->unsaved#save"
     } do |form| %>
   <div class="heading">
@@ -43,10 +44,11 @@
 
     <div class="column-side">
       <section class="card fields">
-        <h2>Search</h2>
+        <h2>Search and sharing</h2>
         <%= admin_field form, :search_title, "Search title", data: { search_preview_target: "title" }, hint: "Leave it empty to use the #{@page.key == "home" ? "site name" : "heading"}." %>
         <%= admin_field form, :summary, "Summary", as: :text_area, rows: 4, data: { search_preview_target: "summary" }, hint: "Leave it empty to use the site summary." %>
-        <%= render "admin/shared/search_preview", path_label: @page.key == "home" ? "" : " › #{@page.key}" %>
+        <%= render "admin/shared/search_preview", path_label: @page.key == "home" ? "" : " › #{@page.key}",
+              image_note: @page.key == "home" ? "Share image comes from Site settings" : "Share image is drawn from the heading" %>
       </section>
     </div>
   </div>

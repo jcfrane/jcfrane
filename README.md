@@ -24,6 +24,8 @@ The CMS is at <http://localhost:3200/admin>. The sample user for your own machin
 | Stop everything | `docker compose down` |
 | Stop, and erase the database and gems | `docker compose down --volumes` |
 
+The frames of the share images are in `lib/share_image`. The app writes each title on them in Tinos Bold, which is included there with its license.
+
 ## Deploy to Laravel Cloud
 
 1. Create an application from this repository. Cloud detects Rails and fills in the build and start commands.

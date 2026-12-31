@@ -1,5 +1,6 @@
 <% content_for :title, @page.search_title.presence || @page.heading %>
 <% content_for :description, @page.summary %>
+<% content_for :share_image, page_share_image_url(@page, v: share_image_version(@page.heading)) %>
 
 <div class="columns">
   <div class="column-main prose">
