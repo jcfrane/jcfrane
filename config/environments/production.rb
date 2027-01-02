@@ -21,9 +21,16 @@ Rails.application.configure do
   # Enable serving of images, stylesheets, and JavaScripts from an asset server.
   # config.asset_host = "http://assets.example.com"
 
-  # Store uploads in Laravel Cloud's bucket. Without one, they go to local disk and
-  # are lost on the next deploy.
-  config.active_storage.service = ENV["AWS_BUCKET"].present? ? :cloud : :local
+  if ENV["CLOUDFLARE_STORAGE"].present?
+    require_relative "../../lib/cloudflare_database"
+    config.middleware.use CloudflareDatabase
+    config.active_storage.service = :worker
+    config.active_storage.track_variants = true
+    # Keep metadata changes and variant creation in the same request as the file.
+    config.active_job.queue_adapter = :inline
+  else
+    config.active_storage.service = ENV["AWS_BUCKET"].present? ? :cloud : :local
+  end
 
   # Serve uploads through the app, so their addresses never expire. Facebook and
   # X keep the address of a share image long after a signed bucket link would.

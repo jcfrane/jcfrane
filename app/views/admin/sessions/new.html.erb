@@ -5,6 +5,10 @@
   <%= form_with url: admin_sign_in_path, class: "fields" do |form| %>
     <div class="field"><%= form.label :email, "Email" %><%= form.email_field :email, required: true, autofocus: true, autocomplete: "username" %></div>
     <div class="field"><%= form.label :password, "Password" %><%= form.password_field :password, required: true, autocomplete: "current-password" %></div>
+    <% if ENV["TURNSTILE_SITE_KEY"].present? %>
+      <%= javascript_include_tag "https://challenges.cloudflare.com/turnstile/v0/api.js", async: true, defer: true %>
+      <div class="cf-turnstile" data-sitekey="<%= ENV.fetch("TURNSTILE_SITE_KEY") %>" data-action="cms_login" data-size="flexible"></div>
+    <% end %>
     <%= form.button "Sign in", class: "button button-main" %>
   <% end %>
 </div>

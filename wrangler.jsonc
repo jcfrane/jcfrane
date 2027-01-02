@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "jcfrane",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": { "TURNSTILE_SITE_KEY": "0x4AAAAAAHOIXgsQEB0KqP0e" },
+  "version_metadata": { "binding": "RELEASE" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "jcfrane-production",
+    "database_id": "aaa65e0f-ddba-4687-8407-82a31f77f635",
+    "migrations_dir": "db/d1"
+  }],
+  "r2_buckets": [{ "binding": "UPLOADS", "bucket_name": "jcfrane-production" }],
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "597801", "simple": { "limit": 5, "period": 60 } },
+    { "name": "ORIGIN_LIMIT", "namespace_id": "597802", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "containers": [
+    {
+      "class_name": "RailsApp",
+      "scheduling_policy": "durable_object",
+      "images": { "web": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "RAILS", "class_name": "RailsApp" }]
+  },
+  "exports": { "RailsApp": { "type": "durable-object", "storage": "sqlite" } }
+}

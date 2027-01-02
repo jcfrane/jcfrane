@@ -1,7 +1,13 @@
 class Post < ApplicationRecord
   scope :published, -> { where(published: true, published_at: ..Time.current) }
   scope :newest_first, -> { order(published_at: :desc, id: :desc) }
-  scope :tagged, ->(tag) { where("? = ANY (tags)", tag) }
+  scope :tagged, ->(tag) {
+    if connection_pool.db_config.adapter == "sqlite3"
+      where("EXISTS (SELECT 1 FROM json_each(posts.tags) WHERE value = ?)", tag)
+    else
+      where("? = ANY (tags)", tag)
+    end
+  }
 
   normalizes :tags, with: ->(tags) { tags.map(&:strip).compact_blank.uniq }
 

@@ -1,6 +1,8 @@
 # JC Frane's website
 
-My personal site: a blog, my projects, and a small CMS that only knows this site. Built with Ruby on Rails and Postgres, and hosted on Laravel Cloud.
+My blog, projects and single-user CMS run on Ruby on Rails. Local development uses PostgreSQL.
+
+See the [Cloudflare deployment guide](cloudflare/README.md) for the production container, D1, R2, bot protection, GitHub Actions, costs and recovery. The Laravel Cloud instructions below cover the separate PostgreSQL setup.
 
 ## Run it locally
 

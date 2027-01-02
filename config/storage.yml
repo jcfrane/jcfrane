@@ -6,6 +6,9 @@ local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
 
+worker:
+  service: Worker
+
 # Laravel Cloud's storage bucket (Cloudflare R2). Cloud sets these variables
 # when a bucket is attached. The checksum settings keep the AWS SDK working with R2.
 cloud:

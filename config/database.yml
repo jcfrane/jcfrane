@@ -1,7 +1,7 @@
 # Development and test: compose.yaml sets PGHOST, PGUSER and PGPASSWORD, which the
 # Postgres client reads itself. DATABASE_URL would work too, but with it Rails
 # stops creating the test database alongside the development one.
-# Production: Laravel Cloud sets DATABASE_URL.
+# A Cloudflare container uses SQLite as a disposable working copy of D1.
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -16,4 +16,10 @@ test:
   database: jcfrane_test
 
 production:
+<% if ENV["CLOUDFLARE_STORAGE"].present? %>
+  adapter: sqlite3
+  database: tmp/cloudflare.sqlite3
+  timeout: 5000
+<% else %>
   <<: *default
+<% end %>

@@ -1,6 +1,11 @@
 .git
 .github
+.idea
+.bundle
+.wrangler
+.dev.vars*
 .env*
+**/node_modules
 config/*.key
 log/*
 tmp/*

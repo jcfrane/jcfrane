@@ -2,6 +2,9 @@
 
 # Secrets
 /.env*
+/.dev.vars*
+/.wrangler/
+/node_modules/
 /config/*.key
 
 # Logs, temporary files and local uploads
